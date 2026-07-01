@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html,
+body {
+  background-color: #ffffff;
+  color: #111111;
+}
+
+html.dark,
+html.dark body {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* visible keyboard focus ring — neo-brutalist style */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #3b82f6;
+  outline-offset: 3px;
+}
+
+/* selection color */
+::selection {
+  background-color: #ffd60a;
+  color: #111111;
+}
+
+/* custom scrollbar, kept blocky */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #ffffff;
+  border-left: 3px solid #111111;
+}
+html.dark ::-webkit-scrollbar-track {
+  background: #111111;
+  border-left: 3px solid #ffffff;
+}
+::-webkit-scrollbar-thumb {
+  background: #ffd60a;
+  border: 3px solid #111111;
+}
+
+.dark .invert-on-dark {
+  filter: invert(1);
+}
+
+/* section reveal base state (JS/Framer Motion drives the transition) */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(24px);
+}
